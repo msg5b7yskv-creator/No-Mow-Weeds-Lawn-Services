@@ -1,0 +1,587 @@
+from pathlib import Path
+
+from textwrap import dedent
+
+import shutil
+
+img_src = Path("/mnt/data/8A1669D4-A801-4BA7-9691-AFC4CC578859.jpeg")
+
+site_dir = Path("/mnt/data/no_mow_website")
+
+site_dir.mkdir(exist_ok=True)
+
+img_dest = site_dir / "hero.jpeg"
+
+shutil.copy(img_src, img_dest)
+
+html = dedent("""
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>No Mow Weeds Lawncare LLC</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+body{
+
+    font-family:'Inter',sans-serif;
+
+    background:#f5f7f5;
+
+    color:#222;
+
+    line-height:1.6;
+
+}
+
+header{
+
+    position:fixed;
+
+    width:100%;
+
+    top:0;
+
+    left:0;
+
+    background:rgba(0,0,0,0.65);
+
+    backdrop-filter:blur(6px);
+
+    z-index:1000;
+
+}
+
+nav{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:18px 24px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+nav h1{
+
+    color:white;
+
+    font-family:'Poppins',sans-serif;
+
+    font-size:1.2rem;
+
+}
+
+nav ul{
+
+    list-style:none;
+
+    display:flex;
+
+    gap:24px;
+
+}
+
+nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:500;
+
+}
+
+.hero{
+
+    height:100vh;
+
+    background:
+
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+
+        url('hero.jpeg') center/cover no-repeat;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:20px;
+
+}
+
+.hero-content{
+
+    max-width:800px;
+
+    color:white;
+
+}
+
+.hero h2{
+
+    font-family:'Poppins',sans-serif;
+
+    font-size:3.5rem;
+
+    margin-bottom:20px;
+
+}
+
+.hero p{
+
+    font-size:1.2rem;
+
+    margin-bottom:30px;
+
+}
+
+.buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+
+}
+
+.btn{
+
+    padding:14px 28px;
+
+    border-radius:999px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:0.3s;
+
+}
+
+.btn-primary{
+
+    background:#2e8b57;
+
+    color:white;
+
+}
+
+.btn-primary:hover{
+
+    background:#246b43;
+
+}
+
+.btn-secondary{
+
+    border:2px solid white;
+
+    color:white;
+
+}
+
+.btn-secondary:hover{
+
+    background:white;
+
+    color:#222;
+
+}
+
+section{
+
+    padding:90px 24px;
+
+}
+
+.container{
+
+    max-width:1200px;
+
+    margin:auto;
+
+}
+
+.section-title{
+
+    font-family:'Poppins',sans-serif;
+
+    font-size:2.2rem;
+
+    margin-bottom:20px;
+
+    color:#1E4D2B;
+
+}
+
+.about p{
+
+    max-width:800px;
+
+}
+
+.services-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+    gap:24px;
+
+    margin-top:40px;
+
+}
+
+.card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.card h3{
+
+    margin-bottom:12px;
+
+    color:#1E4D2B;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+.review{
+
+    background:white;
+
+    padding:24px;
+
+    border-left:6px solid #2e8b57;
+
+    border-radius:12px;
+
+    margin-top:20px;
+
+}
+
+.contact{
+
+    background:#1E4D2B;
+
+    color:white;
+
+    border-radius:20px;
+
+}
+
+.contact-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:30px;
+
+}
+
+form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+input, textarea{
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:1rem;
+
+}
+
+textarea{
+
+    min-height:120px;
+
+}
+
+footer{
+
+    text-align:center;
+
+    padding:30px;
+
+    color:#666;
+
+}
+
+@media(max-width:768px){
+
+    .hero h2{
+
+        font-size:2.4rem;
+
+    }
+
+    nav ul{
+
+        display:none;
+
+    }
+
+    .contact-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<h1>No Mow Weeds Lawncare LLC</h1>
+
+<ul>
+
+<li><a href="#about">About</a></li>
+
+<li><a href="#services">Services</a></li>
+
+<li><a href="#reviews">Reviews</a></li>
+
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h2>Professional Lawn Care in Ozark, Alabama</h2>
+
+<p>Lawn mowing, mulching, sod installation, and weed control done right.</p>
+
+<div class="buttons">
+
+<a class="btn btn-primary" href="#contact">Get a Free Quote</a>
+
+<a class="btn btn-secondary" href="tel:+1">Call Now</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about" class="about">
+
+<div class="container">
+
+<h2 class="section-title">About Us</h2>
+
+<p>
+
+At No Mow Weeds Lawncare LLC, we help homeowners keep their lawns healthy,
+
+clean, and beautiful year-round. We pride ourselves on reliable service,
+
+professional work, and attention to detail.
+
+</p>
+
+</div>
+
+</section>
+
+<section id="services">
+
+<div class="container">
+
+<h2 class="section-title">Our Services</h2>
+
+<div class="services-grid">
+
+<div class="card">
+
+<h3>Lawn Mowing & Maintenance</h3>
+
+<p>Regular mowing, edging, trimming, and cleanup services.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Mulching</h3>
+
+<p>Fresh mulch installation to improve curb appeal and landscaping.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Sod Installation</h3>
+
+<p>Professional sod installation for a healthy, green lawn.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Weed Control</h3>
+
+<p>Keep your lawn clean and weed-free with effective treatments.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="reviews">
+
+<div class="container">
+
+<h2 class="section-title">Customer Reviews</h2>
+
+<div class="review">
+
+★★★★★ “Great service and very professional. My yard always looks amazing.”
+
+</div>
+
+<div class="review">
+
+★★★★★ “Reliable, affordable, and easy to work with. Highly recommend!”
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="container contact">
+
+<div class="contact-grid">
+
+<div>
+
+<h2 class="section-title" style="color:white;">Contact Us</h2>
+
+<p><strong>No Mow Weeds Lawncare LLC</strong></p>
+
+<p>1006 S Union Ave, Ozark, AL 36360</p>
+
+<p>5.0 ⭐ Rating</p>
+
+<br>
+
+<p>Serving Ozark and surrounding areas.</p>
+
+</div>
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="tel" placeholder="Phone Number">
+
+<input type="text" placeholder="Service Needed">
+
+<textarea placeholder="Tell us about your project"></textarea>
+
+<button class="btn btn-primary" type="submit">Request Estimate</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 No Mow Weeds Lawncare LLC. All rights reserved.
+
+</footer>
+
+</body>
+
+</html>
+
+""")
+
+html_path = site_dir / "index.html"
+
+html_path.write_text(html)
+
+print(f"Website created at: {html_path}")
